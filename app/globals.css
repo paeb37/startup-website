@@ -8,19 +8,33 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-lora), Georgia, serif;
+  --font-body: var(--font-source-serif-pro), Georgia, serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Brand colors */
+  --color-navy: #022B3A;
+  --color-navy-hover: #033d52;
+  --color-light-blue: #778DA9;
+  --color-light-bg: #e8eef2;
+  --color-text-muted: #d4dce4;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overscroll-behavior: none;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+/* Smooth scroll padding for fixed header */
+section {
+  scroll-margin-top: 5rem;
 }
