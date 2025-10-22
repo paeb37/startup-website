@@ -60,7 +60,7 @@ export default function HeroSection({ onRequestDemo }: HeroSectionProps) {
 
               {/* Video Container */}
               <div className="relative rounded-lg overflow-hidden shadow-lg bg-[#f8fafc] p-4">
-                <div className="relative" style={{ paddingBottom: '50.2%' }}>
+                <div className="relative" style={{ paddingBottom: '56.25%' }}>
                   <video
                     controls
                     className="absolute inset-0 w-full h-full rounded"
