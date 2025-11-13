@@ -50,27 +50,27 @@ export default function HeroSection({ onRequestDemo }: HeroSectionProps) {
               </Button>
             </motion.div>
 
-            {/* Video Demo Section */}
-            <motion.div
-              className="w-full max-w-[900px]"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-            >
-
-              {/* Video Container */}
-              <div className="relative rounded-lg overflow-hidden shadow-lg bg-[#f8fafc] p-4">
-                <div className="relative" style={{ paddingBottom: '50.2%' }}>
-                  <video
-                    controls
-                    className="absolute inset-0 w-full h-full rounded"
-                  >
-                    <source src="/demo-video.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
+            {/* Video Demo Section temporarily hidden */}
+            {/*
+              <motion.div
+                className="w-full max-w-[900px]"
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
+              >
+                <div className="relative rounded-lg overflow-hidden shadow-lg bg-[#f8fafc] p-4">
+                  <div className="relative" style={{ paddingBottom: '50.2%' }}>
+                    <video
+                      controls
+                      className="absolute inset-0 w-full h-full rounded"
+                    >
+                      <source src="/demo-video.mp4" type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
+            */}
 
           </div>
         </div>
