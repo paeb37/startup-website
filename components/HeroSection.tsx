@@ -1,4 +1,7 @@
+'use client';
+
 import React from 'react';
+import RedactionDemo from './RedactionDemo';
 
 interface HeroSectionProps {
   onRequestDemo: () => void;
@@ -15,32 +18,21 @@ export default function HeroSection({ onRequestDemo }: HeroSectionProps) {
             <h1
               className="font-[family-name:var(--font-lora)] text-3xl sm:text-4xl lg:text-5xl font-normal text-[#022B3A] mb-4 leading-tight max-w-4xl mt-4 lg:mt-8"
             >
-              Redact your deck in minutes—keep the story, drop the secrets
+              Share knowledge, not client secrets
             </h1>
 
             {/* Subheadline */}
             <p
               className="font-[family-name:var(--font-source-serif-pro)] text-base sm:text-lg text-[#64748b] mb-6 leading-relaxed max-w-[700px]"
             >
-              Upload a PowerPoint and we return a clean version in a few minutes with client names and sensitive data removed—ready to share without risk.
+              Upload a Powerpoint and Dexter returns a clean, sharable deck in just minutes
             </p>
 
-            {/* Video Demo Section temporarily hidden */}
-            {/*
-              <div className="w-full max-w-[900px]">
-                <div className="relative rounded-lg overflow-hidden shadow-lg bg-[#f8fafc] p-4">
-                  <div className="relative" style={{ paddingBottom: '50.2%' }}>
-                    <video
-                      controls
-                      className="absolute inset-0 w-full h-full rounded"
-                    >
-                      <source src="/demo-video.mp4" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                </div>
+            <div className="w-full max-w-6xl mt-10">
+              <div className="flex justify-center">
+                <RedactionDemo />
               </div>
-            */}
+            </div>
 
           </div>
         </div>
