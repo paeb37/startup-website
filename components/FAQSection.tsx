@@ -9,24 +9,24 @@ export default function FAQSection() {
 
   const faqs = [
     {
-      question: 'We already have SharePoint/Google Drive. Why do we need this?',
-      answer: 'Generic storage doesn\'t redact. You\'re either sharing nothing (knowledge loss) or sharing everything (risk). Dexter lets you share safely.'
+      question: 'Can I trust the redactions?',
+      answer: 'Yes. We target client names, financial figures, and proprietary details, returning a clean deck while preserving formatting.'
     },
     {
-      question: 'What if the AI misses something confidential?',
-      answer: 'You can review every deck before it\'s shared and ensure all necessary redactions are in place.'
+      question: 'What if something is missed?',
+      answer: 'You can review and adjust before you share. We design for high recall, but you stay in control.'
     },
     {
-      question: 'How long does setup take?',
-      answer: 'Minutes, not days. Upload your first deck, see it work, invite your team. No IT project required.'
+      question: 'How long does it take?',
+      answer: 'A few minutes. Upload a PowerPoint and we return a redacted version shortly after.'
     },
     {
       question: 'What happens to our uploaded files?',
-      answer: 'Files are encrypted in transit and at rest. They stay isolated to your workspace—only you and teammates can access them. We do not use your content to train models.'
+      answer: 'Files are encrypted in transit and at rest. We keep your deck only while redaction runs; after you download the redacted version, the source deck is deleted. We do not use your content to train models.'
     },
     {
       question: 'Do you support file types other than PowerPoint?',
-      answer: 'We\'re focused on PowerPoint for now because that\'s where 90% of consulting knowledge lives. Word and Excel support coming soon.'
+      answer: 'We\'re focused on PowerPoint because that\'s where most decks live. Other formats are on our roadmap.'
     }
   ];
 

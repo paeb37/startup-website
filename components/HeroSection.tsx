@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import Button from './Button';
 
 interface HeroSectionProps {
   onRequestDemo: () => void;
@@ -20,7 +19,7 @@ export default function HeroSection({ onRequestDemo }: HeroSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
-              Share case experience without<br className="hidden sm:block" /> sharing client secrets
+              Redact your deck in minutes—keep the story, drop the secrets
             </motion.h1>
 
             {/* Subheadline */}
@@ -30,25 +29,8 @@ export default function HeroSection({ onRequestDemo }: HeroSectionProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
             >
-              Every project your team completes becomes searchable institutional knowledge – automatically, securely.
+              Upload a PowerPoint and we return a clean version in a few minutes with client names and sensitive data removed—ready to share without risk.
             </motion.p>
-
-            {/* Primary CTA Button */}
-            <motion.div
-              className="mb-8"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-            >
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={onRequestDemo}
-                className="px-8 py-4"
-              >
-                Request a Demo
-              </Button>
-            </motion.div>
 
             {/* Video Demo Section temporarily hidden */}
             {/*

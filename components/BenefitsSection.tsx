@@ -6,34 +6,34 @@ export default function BenefitsSection() {
   const benefits = [
     {
       icon: Brain,
-      title: 'Smart Redaction',
+      title: 'Precision redaction',
       points: [
-        'Precisely detects client names, financial data, proprietary information',
-        'Your beautiful slides stay beautiful - we just remove the sensitive parts'
+        'Detects client names, financial data, and proprietary details in your slides',
+        'Preserves layout and design—only sensitive text is removed'
       ]
     },
     {
       icon: Clock,
-      title: 'Save Hours Every Week',
+      title: 'Fast turnarounds',
       points: [
-        'Find that specific healthcare pricing analysis from 2023 in 5 seconds',
-        'If each consultant reuses just 2 slides per week, that\'s dozens of hours saved annually'
+        'Upload a deck, get a redacted version back in a few minutes',
+        'Skip manual review and reformatting before sharing internally or externally'
       ]
     },
     {
       icon: Shield,
-      title: 'Share Without Risk',
+      title: 'Share without risk',
       points: [
-        'Slides are the same format and communicate the same story, without sensitive details',
-        'Facilitates sharing across different case teams'
+        'Slides keep the narrative but remove client identifiers and sensitive numbers',
+        'Confidently share with partners, prospects, and other teams'
       ]
     },
     {
       icon: Target,
-      title: 'Built for Consulting',
+      title: 'Built for consulting',
       points: [
-        'Purpose-built for consulting knowledge sharing, not a generic document management system',
-        'Understands case teams, decks, and how consultants actually work'
+        'Understands decks, case teams, and the artifacts consultants use every day',
+        'Redaction tuned for slides—not generic document tooling'
       ]
     }
   ];
