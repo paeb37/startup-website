@@ -20,7 +20,7 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "Dexter - Share Case Experience Without Sharing Client Secrets",
+  title: "Dexter | Home",
   description: "Dexter automatically redacts confidential information from PowerPoint slides so consulting teams can safely share case experience. Turn past work into searchable institutional knowledge.",
   keywords: ["PowerPoint redaction", "consulting knowledge management", "case experience sharing", "confidential information protection", "consulting tools"],
   authors: [{ name: "Dexter" }],

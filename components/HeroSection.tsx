@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 interface HeroSectionProps {
   onRequestDemo: () => void;
@@ -13,33 +12,22 @@ export default function HeroSection({ onRequestDemo }: HeroSectionProps) {
           <div className="flex flex-col items-center text-center">
 
             {/* Main Headline */}
-            <motion.h1
+            <h1
               className="font-[family-name:var(--font-lora)] text-3xl sm:text-4xl lg:text-5xl font-normal text-[#022B3A] mb-4 leading-tight max-w-4xl mt-4 lg:mt-8"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             >
               Redact your deck in minutes—keep the story, drop the secrets
-            </motion.h1>
+            </h1>
 
             {/* Subheadline */}
-            <motion.p
+            <p
               className="font-[family-name:var(--font-source-serif-pro)] text-base sm:text-lg text-[#64748b] mb-6 leading-relaxed max-w-[700px]"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
             >
               Upload a PowerPoint and we return a clean version in a few minutes with client names and sensitive data removed—ready to share without risk.
-            </motion.p>
+            </p>
 
             {/* Video Demo Section temporarily hidden */}
             {/*
-              <motion.div
-                className="w-full max-w-[900px]"
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-              >
+              <div className="w-full max-w-[900px]">
                 <div className="relative rounded-lg overflow-hidden shadow-lg bg-[#f8fafc] p-4">
                   <div className="relative" style={{ paddingBottom: '50.2%' }}>
                     <video
@@ -51,7 +39,7 @@ export default function HeroSection({ onRequestDemo }: HeroSectionProps) {
                     </video>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             */}
 
           </div>

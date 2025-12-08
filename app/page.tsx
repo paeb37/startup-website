@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
-import HowItWorksSection from '@/components/HowItWorksSection';
 import BenefitsSection from '@/components/BenefitsSection';
 import FAQSection from '@/components/FAQSection';
 import DemoRequestModal from '@/components/DemoRequestModal';
@@ -16,7 +15,6 @@ export default function Home() {
       <Header onRequestDemo={() => setIsModalOpen(true)} />
       <main>
         <HeroSection onRequestDemo={() => setIsModalOpen(true)} />
-        <HowItWorksSection />
         <BenefitsSection />
         <FAQSection />
       </main>
