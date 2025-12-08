@@ -23,11 +23,34 @@ export default function RedactionDemo() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
+    (Object.keys(versions) as Version[]).forEach((version) => {
+      slides.forEach((slide, index) => {
+        const key = `${version}-${index + 1}`;
+        const img = new Image();
+        img.onload = () => {
+          if (!cancelled) {
+            setLoaded((prev) =>
+              prev[key] ? prev : { ...prev, [key]: true }
+            );
+          }
+        };
+        img.src = slide[version];
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     setError(null);
   }, [view, page]);
 
-  const goPrev = () => setPage((p) => Math.max(1, p - 1));
-  const goNext = () => setPage((p) => Math.min(slideCount, p + 1));
+  const goPrev = () => setPage((p) => (p === 1 ? slideCount : p - 1));
+  const goNext = () => setPage((p) => (p === slideCount ? 1 : p + 1));
 
   const currentSrc = slides[page - 1]?.[view];
   const handleError = () => setError('Unable to load this slide image.');
@@ -35,60 +58,56 @@ export default function RedactionDemo() {
     setLoaded((prev) => ({ ...prev, [`${view}-${page}`]: true }));
 
   return (
-    <div className="w-full max-w-5xl mt-6">
-      <div className="flex flex-wrap items-center justify-center gap-4 mb-3">
-        {(Object.keys(versions) as Version[]).map((key) => (
-          <button
-            key={key}
-            onClick={() => setView(key)}
-            className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-              view === key
-                ? 'bg-[#022B3A] text-white shadow-md'
-                : 'bg-white text-[#022B3A] border border-[#022B3A]'
-            }`}
-          >
-            {versions[key].label}
-          </button>
-        ))}
-
-        <div className="flex items-center gap-2 ml-4">
-          <button
-            onClick={goPrev}
-            disabled={page === 1}
-            className="p-2 rounded-full border border-gray-300 text-gray-700 disabled:opacity-40"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
-          <span className="text-sm font-medium text-gray-700">
-            Slide {page} / {slideCount}
-          </span>
-          <button
-            onClick={goNext}
-            disabled={page === slideCount}
-            className="p-2 rounded-full border border-gray-300 text-gray-700 disabled:opacity-40"
-            aria-label="Next slide"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
+    <div className="w-full max-w-4xl mt-6 sm:mt-8">
+      <div className="rounded-3xl bg-[#f8fafc] border border-[#e5edf5] shadow-lg px-4 sm:px-5 py-5 sm:py-6">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-4 sm:mb-5">
+          {(Object.keys(versions) as Version[]).map((key) => (
+            <button
+              key={key}
+              onClick={() => setView(key)}
+              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-sm ${
+                view === key
+                  ? 'bg-[#022B3A] text-white shadow-md'
+                  : 'bg-white/90 text-[#022B3A] border border-[#c6d4e3] hover:border-[#022B3A]'
+              }`}
+            >
+              {versions[key].label}
+            </button>
+          ))}
         </div>
-      </div>
 
-      <div className="rounded-2xl bg-[#f7f9fb] overflow-hidden shadow-sm">
-        <div className="max-w-full mx-auto px-4 py-4">
+        <div className="max-w-4xl mx-auto">
           {error && (
             <div className="text-center text-sm text-red-600 py-8">{error}</div>
           )}
           {!error && (
-            <div className="flex justify-center">
-              <div className="w-full flex justify-center">
+            <div className="w-full flex items-center py-1 sm:py-2 px-2 sm:px-3">
+              <div className="w-14 sm:w-16 flex justify-center">
+                <button
+                  onClick={goPrev}
+                  className="p-3.5 rounded-full border border-[#d7e2eb] bg-white/95 backdrop-blur text-[#022B3A] shadow hover:-translate-y-0.5 hover:shadow-md transition-transform duration-200"
+                  aria-label="Previous slide"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="flex-1 flex justify-center px-1 sm:px-2">
                 <img
                   src={currentSrc}
                   alt={`${view} slide ${page}`}
-                  className="rounded-xl shadow-md max-h-[420px] object-contain"
+                  className="rounded-xl shadow-md border border-gray-100 max-h-[360px] sm:max-h-[480px] md:max-h-[560px] object-contain bg-white"
                   onError={handleError}
                   onLoad={handleLoad}
                 />
+              </div>
+              <div className="w-14 sm:w-16 flex justify-center">
+                <button
+                  onClick={goNext}
+                  className="p-3.5 rounded-full border border-[#d7e2eb] bg-white/95 backdrop-blur text-[#022B3A] shadow hover:-translate-y-0.5 hover:shadow-md transition-transform duration-200"
+                  aria-label="Next slide"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
           )}

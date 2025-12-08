@@ -51,9 +51,6 @@ export default function SecurityPageContent() {
             <h2 className="font-[family-name:var(--font-lora)] text-4xl font-normal text-gray-900">
               Enterprise-grade security, baked in
             </h2>
-            <p className="font-[family-name:var(--font-source-serif-pro)] text-gray-600 text-lg mt-4 max-w-3xl mx-auto">
-              Plain-English security for non-technical teams: your data isn’t used to train models, it isn’t exposed to the internet, and it’s encrypted end to end.
-            </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">

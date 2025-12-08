@@ -9,12 +9,12 @@ export default function FAQSection() {
 
   const faqs = [
     {
-      question: 'Can I trust the redactions?',
-      answer: 'Yes. We target client names, financial figures, and proprietary details, returning a clean deck while preserving formatting.'
+      question: 'What does it redact?',
+      answer: 'Client-specific content across text, tables, images, and think-cell charts—names, logos, financials, and proprietary details—while keeping the layout intact.'
     },
     {
-      question: 'What if something is missed?',
-      answer: 'You can review and adjust before you share. We design for high recall, but you stay in control.'
+      question: 'How do you make sure nothing is missed?',
+      answer: 'We run an automated first-pass redaction, then a second review pass to catch anything missed—an agentic workflow with QA baked in.'
     },
     {
       question: 'How long does it take?',
@@ -23,10 +23,6 @@ export default function FAQSection() {
     {
       question: 'What happens to our uploaded files?',
       answer: 'Files are encrypted in transit and at rest. We keep your deck only while redaction runs; after you download the redacted version, the source deck is deleted. We do not use your content to train models.'
-    },
-    {
-      question: 'Do you support file types other than PowerPoint?',
-      answer: 'We\'re focused on PowerPoint because that\'s where most decks live. Other formats are on our roadmap.'
     }
   ];
 
