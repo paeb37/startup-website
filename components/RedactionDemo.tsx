@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
 
 type Version = 'original' | 'redacted';
 
@@ -10,7 +10,7 @@ const versions: Record<Version, { label: string }> = {
   redacted: { label: 'Redacted' },
 };
 
-const slideCount = 7;
+const slideCount = 4;
 const slides = Array.from({ length: slideCount }, (_, idx) => idx + 1).map((num) => ({
   original: `/deck-original-${num}.png`,
   redacted: `/deck-redacted-${num}.png`,
@@ -58,17 +58,17 @@ export default function RedactionDemo() {
     setLoaded((prev) => ({ ...prev, [`${view}-${page}`]: true }));
 
   return (
-    <div className="w-full max-w-4xl mt-6 sm:mt-8">
-      <div className="rounded-3xl bg-[#f8fafc] border border-[#e5edf5] shadow-lg px-4 sm:px-5 py-5 sm:py-6">
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-4 sm:mb-5">
+    <div className="w-full max-w-[62rem] mt-3">
+      <div className="rounded-3xl bg-[#f8fafc] border border-[#e5edf5] shadow-lg py-5">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-3">
           {(Object.keys(versions) as Version[]).map((key) => (
             <button
               key={key}
               onClick={() => setView(key)}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-all shadow-sm ${
+              className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors border ${
                 view === key
-                  ? 'bg-[#022B3A] text-white shadow-md'
-                  : 'bg-white/90 text-[#022B3A] border border-[#c6d4e3] hover:border-[#022B3A]'
+                  ? 'bg-[#022B3A] text-white border-[#022B3A]'
+                  : 'bg-white/90 text-[#022B3A] border-[#c6d4e3] hover:border-[#022B3A]'
               }`}
             >
               {versions[key].label}
@@ -76,7 +76,7 @@ export default function RedactionDemo() {
           ))}
         </div>
 
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-[62rem] mx-auto">
           {error && (
             <div className="text-center text-sm text-red-600 py-8">{error}</div>
           )}
@@ -87,19 +87,22 @@ export default function RedactionDemo() {
                   onClick={goPrev}
                   className="p-3.5 rounded-full border border-[#d7e2eb] bg-white/95 backdrop-blur text-[#022B3A] shadow hover:-translate-y-0.5 hover:shadow-md transition-transform duration-200"
                   aria-label="Previous slide"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-              </div>
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+            </div>
               <div className="flex-1 flex justify-center px-1 sm:px-2">
                 <img
                   src={currentSrc}
                   alt={`${view} slide ${page}`}
-                  className="rounded-xl shadow-md border border-gray-100 max-h-[360px] sm:max-h-[480px] md:max-h-[560px] object-contain bg-white"
-                  onError={handleError}
-                  onLoad={handleLoad}
-                />
-              </div>
+                  width={4000}
+                height={2250}
+                className="shadow-md border border-gray-100 max-h-[360px] sm:max-h-[480px] md:max-h-[560px] w-auto max-w-full object-contain bg-white"
+                onError={handleError}
+                onLoad={handleLoad}
+                loading="eager"
+              />
+            </div>
               <div className="w-14 sm:w-16 flex justify-center">
                 <button
                   onClick={goNext}
@@ -111,8 +114,11 @@ export default function RedactionDemo() {
               </div>
             </div>
           )}
-          {!error && !loaded[`${view}-${page}`] && (
-            <div className="text-center text-sm text-gray-600 mt-2">Loading slide…</div>
+          {!error && (
+            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-600 mt-3">
+              <Info className="w-4 h-4 text-[#022B3A]" aria-hidden="true" />
+              <span>This sample deck shows how Dexter returns a redacted slide.</span>
+            </div>
           )}
         </div>
       </div>
