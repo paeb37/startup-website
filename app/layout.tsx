@@ -24,6 +24,14 @@ export const metadata: Metadata = {
   description: "Dexter automatically redacts confidential information from PowerPoint slides so consulting teams can safely share case experience. Turn past work into searchable institutional knowledge.",
   keywords: ["PowerPoint redaction", "consulting knowledge management", "case experience sharing", "confidential information protection", "consulting tools"],
   authors: [{ name: "Dexter" }],
+  icons: {
+    icon: "/favicon.ico",
+    other: {
+      rel: "icon",
+      url: "/favicon.svg",
+      type: "image/svg+xml",
+    },
+  },
   openGraph: {
     title: "Dexter - Share Case Experience Without Sharing Client Secrets",
     description: "Automatically redact confidential information from PowerPoint slides. Turn past work into searchable institutional knowledge.",
