@@ -1,40 +1,21 @@
-'use client';
-
-import React from 'react';
 import Link from 'next/link';
-import Button from './Button';
 
-interface HeaderProps {
-  onRequestDemo: () => void;
-}
-
-export default function Header({ onRequestDemo }: HeaderProps) {
+export default function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm shadow-sm">
-      <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center py-4 gap-6">
-          <Link
-            href="/"
-            className="font-[family-name:var(--font-lora)] text-3xl font-normal text-[#022B3A] hover:text-[#033d52] transition-colors"
-            aria-label="Go to homepage"
+      <nav className="flex items-center justify-between px-3 sm:px-6 lg:px-8 py-4 text-navy">
+        <Link href="/" className="font-heading text-2xl sm:text-3xl">Dexter</Link>
+        <div className="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium">
+          <Link href="/security" className="hover:underline">Security</Link>
+          <a href="https://github.com/paeb37/dexter" className="hover:underline">GitHub</a>
+          <a
+            href="https://youtu.be/A9oasNHnGSg"
+            className="rounded-lg bg-navy hover:bg-navy-hover px-3 sm:px-4 py-2 font-semibold text-white shadow-md"
           >
-            Dexter
-          </Link>
-          <div className="flex items-center gap-6">
-            <Link href="/security" className="text-sm font-medium text-[#022B3A] hover:text-[#033d52] transition-colors">
-              Security
-            </Link>
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={onRequestDemo}
-              className="whitespace-nowrap"
-            >
-              Get started
-            </Button>
-          </div>
+            Watch demo
+          </a>
         </div>
-      </div>
+      </nav>
     </header>
   );
 }

@@ -2,7 +2,7 @@ import SecurityPageContent from '@/components/SecurityPageContent';
 
 export const metadata = {
   title: 'Dexter | Security',
-  description: 'Learn how Dexter keeps your decks private with encryption, private networking, and no model training on your data.',
+  description: 'How Dexter handled confidential PowerPoint files.',
 };
 
 export default function SecurityPage() {

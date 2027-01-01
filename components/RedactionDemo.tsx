@@ -1,127 +1,67 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Info } from 'lucide-react';
+import Image from 'next/image';
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-type Version = 'original' | 'redacted';
-
-const versions: Record<Version, { label: string }> = {
-  original: { label: 'Original' },
-  redacted: { label: 'Redacted' },
-};
-
-const slideCount = 4;
-const slides = Array.from({ length: slideCount }, (_, idx) => idx + 1).map((num) => ({
-  original: `/deck-original-${num}.png`,
-  redacted: `/deck-redacted-${num}.png`,
-}));
+const slides = [
+  { id: 4, title: 'Product comparison' },
+  { id: 2, title: 'Market share' },
+  { id: 3, title: 'Shelf audit' },
+  { id: 1, title: 'Cover slide' },
+];
+const arrow = 'rounded-full border border-[#d7e2eb] bg-white text-navy shadow p-3 hover:border-navy';
 
 export default function RedactionDemo() {
-  const [view, setView] = useState<Version>('redacted');
-  const [page, setPage] = useState(1);
-  const [loaded, setLoaded] = useState<Record<string, boolean>>({});
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    (Object.keys(versions) as Version[]).forEach((version) => {
-      slides.forEach((slide, index) => {
-        const key = `${version}-${index + 1}`;
-        const img = new Image();
-        img.onload = () => {
-          if (!cancelled) {
-            setLoaded((prev) =>
-              prev[key] ? prev : { ...prev, [key]: true }
-            );
-          }
-        };
-        img.src = slide[version];
-      });
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    setError(null);
-  }, [view, page]);
-
-  const goPrev = () => setPage((p) => (p === 1 ? slideCount : p - 1));
-  const goNext = () => setPage((p) => (p === slideCount ? 1 : p + 1));
-
-  const currentSrc = slides[page - 1]?.[view];
-  const handleError = () => setError('Unable to load this slide image.');
-  const handleLoad = () =>
-    setLoaded((prev) => ({ ...prev, [`${view}-${page}`]: true }));
+  const [view, setView] = useState('Redacted');
+  const [index, setIndex] = useState(0);
+  const slide = slides[index];
 
   return (
-    <div className="w-full max-w-[62rem] mt-3">
-      <div className="rounded-3xl bg-[#f8fafc] border border-[#e5edf5] shadow-lg py-5">
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-3">
-          {(Object.keys(versions) as Version[]).map((key) => (
-            <button
-              key={key}
-              onClick={() => setView(key)}
-              className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors border ${
-                view === key
-                  ? 'bg-[#022B3A] text-white border-[#022B3A]'
-                  : 'bg-white/90 text-[#022B3A] border-[#c6d4e3] hover:border-[#022B3A]'
-              }`}
-            >
-              {versions[key].label}
-            </button>
-          ))}
-        </div>
-
-        <div className="max-w-[62rem] mx-auto">
-          {error && (
-            <div className="text-center text-sm text-red-600 py-8">{error}</div>
-          )}
-          {!error && (
-            <div className="w-full flex items-center py-1 sm:py-2 px-2 sm:px-3">
-              <div className="w-14 sm:w-16 flex justify-center">
-                <button
-                  onClick={goPrev}
-                  className="p-3.5 rounded-full border border-[#d7e2eb] bg-white/95 backdrop-blur text-[#022B3A] shadow hover:-translate-y-0.5 hover:shadow-md transition-transform duration-200"
-                  aria-label="Previous slide"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-            </div>
-              <div className="flex-1 flex justify-center px-1 sm:px-2">
-                <img
-                  src={currentSrc}
-                  alt={`${view} slide ${page}`}
-                  width={4000}
-                height={2250}
-                className="shadow-md border border-gray-100 max-h-[360px] sm:max-h-[480px] md:max-h-[560px] w-auto max-w-full object-contain bg-white"
-                onError={handleError}
-                onLoad={handleLoad}
-                loading="eager"
-              />
-            </div>
-              <div className="w-14 sm:w-16 flex justify-center">
-                <button
-                  onClick={goNext}
-                  className="p-3.5 rounded-full border border-[#d7e2eb] bg-white/95 backdrop-blur text-[#022B3A] shadow hover:-translate-y-0.5 hover:shadow-md transition-transform duration-200"
-                  aria-label="Next slide"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          )}
-          {!error && (
-            <div className="flex items-center justify-center gap-2 text-xs sm:text-sm text-gray-600 mt-3">
-              <Info className="w-4 h-4 text-[#022B3A]" aria-hidden="true" />
-              <span>This sample deck shows how Dexter returns a redacted slide.</span>
-            </div>
-          )}
-        </div>
+    <div className="max-w-[62rem] mx-auto rounded-3xl bg-[#f8fafc] border border-[#e5edf5] shadow-lg p-2 sm:p-5">
+      <div className="flex justify-center gap-3 my-2 sm:mt-0 sm:mb-5">
+        {['Original', 'Redacted'].map((label) => (
+          <button
+            key={label}
+            aria-pressed={view === label}
+            onClick={() => setView(label)}
+            className="px-5 py-2 rounded-full text-sm font-semibold border border-[#c6d4e3] bg-white text-navy hover:border-navy aria-pressed:bg-navy aria-pressed:text-white aria-pressed:border-navy"
+          >
+            {label}
+          </button>
+        ))}
       </div>
+      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-5">
+        <button
+          className={arrow}
+          aria-label="Previous slide"
+          onClick={() => setIndex((index + slides.length - 1) % slides.length)}
+        >
+          <ChevronLeft size={18} />
+        </button>
+        <Image
+          key={slide.id + view}
+          src={`/deck-${view.toLowerCase()}-${slide.id}.png`}
+          alt={`${slide.title}, ${view.toLowerCase()}`}
+          width={4000}
+          height={2250}
+          sizes="(max-width: 640px) 96vw, (max-width: 992px) 80vw, 820px"
+          priority
+          className="col-span-3 row-start-1 sm:col-span-1 sm:col-start-2 w-full h-auto shadow-md"
+        />
+        <span className="sm:hidden text-sm text-gray-600">{index + 1} of {slides.length}</span>
+        <button
+          className={arrow}
+          aria-label="Next slide"
+          onClick={() => setIndex((index + 1) % slides.length)}
+        >
+          <ChevronRight size={18} />
+        </button>
+      </div>
+      <p className="mt-3 mb-1 text-sm text-gray-600" aria-live="polite">
+        <span className="hidden sm:inline">{index + 1} of {slides.length} · </span>
+        {slide.title} · Early demo with sample data
+      </p>
     </div>
   );
 }

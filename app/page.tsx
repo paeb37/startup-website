@@ -1,31 +1,30 @@
-'use client';
-
-import { useState } from 'react';
-import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
-import BenefitsSection from '@/components/BenefitsSection';
 import FAQSection from '@/components/FAQSection';
-import DemoRequestModal from '@/components/DemoRequestModal';
 
 export default function Home() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
   return (
-    <div className="min-h-screen">
-      <Header onRequestDemo={() => setIsModalOpen(true)} />
-      <main>
-        <HeroSection onRequestDemo={() => setIsModalOpen(true)} />
-        <BenefitsSection />
-        <FAQSection />
-      </main>
-      <footer className="bg-gray-900 text-white py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-gray-400">
-            Dexter {new Date().getFullYear()}
+    <main>
+      <HeroSection />
+      <section className="bg-gradient-to-br from-[#e8eef2] to-white py-14">
+        <div className="max-w-2xl mx-auto px-6 text-navy">
+          <h2 className="font-heading text-3xl sm:text-4xl mb-5">Building Dexter</h2>
+          <p className="font-body text-lg leading-relaxed">
+            Consultants wanted to reuse slides without revealing client data. Feedback from
+            15+ interviews and pilots showed us that removing a whole chart also erased the trend.
+          </p>
+          <p className="font-body text-lg leading-relaxed mt-3">
+            We changed Dexter to mask chart values while preserving the proportions.
+            Overall, Dexter cut manual editing time by about half.
+          </p>
+          <p className="mt-6 text-sm leading-6">
+            Founded by Brandon Pae and Daniel Choi in 2025.{' '}
+            <a className="underline underline-offset-4" href="https://drive.google.com/file/d/1q55ECyn26y7I--kFHXSUea7I4RvpDXja/view?usp=sharing">
+              View pitch deck
+            </a>
           </p>
         </div>
-      </footer>
-      <DemoRequestModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-    </div>
+      </section>
+      <FAQSection />
+    </main>
   );
 }

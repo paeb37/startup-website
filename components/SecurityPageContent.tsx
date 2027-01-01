@@ -1,60 +1,47 @@
-'use client';
-
-import React, { useState } from 'react';
-import Header from './Header';
-import DemoRequestModal from './DemoRequestModal';
 import { ShieldCheck, KeyRound, Lock, Network } from 'lucide-react';
 
 export default function SecurityPageContent() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const pillars = [
     {
       icon: KeyRound,
-      title: 'No model training on your data',
-      body: 'We use Azure OpenAI with customer-data training disabled. Your content is never used to train shared models.',
+      title: 'Model training',
+      body: 'Dexter used Azure OpenAI. Customer decks were excluded from model training.',
     },
     {
       icon: Network,
-      title: 'Private network by default',
-      body: 'Databases and storage live behind private endpoints, not the public internet. Only our API can reach them.',
+      title: 'Private networking',
+      body: 'Dexter connected to its databases and storage through private endpoints in Azure.',
     },
     {
       icon: ShieldCheck,
       title: 'Encrypted in transit and at rest',
-      body: 'TLS for everything in motion, and Microsoft-managed AES-256 encryption for storage in our hosted environment.',
+      body: 'Dexter used TLS for file transfers and AES-256 encryption for stored files.',
     },
     {
       icon: Lock,
-      title: 'No surprise file storage',
-      body: 'We keep your deck only while redaction runs, delete the source after you download, and never sell, share, or train on your files.',
+      title: 'File retention',
+      body: 'Dexter deleted the source deck after the user downloaded the redacted copy.',
     },
   ];
 
   return (
-    <div className="min-h-screen bg-white">
-      <Header onRequestDemo={() => setIsModalOpen(true)} />
+    <main className="bg-white">
 
       <section className="bg-[#022B3A] text-white py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="font-[family-name:var(--font-lora)] text-4xl sm:text-5xl font-normal mt-3">
-            Security & privacy first
+            Security and privacy
           </h1>
           <p className="font-[family-name:var(--font-source-serif-pro)] text-lg text-[#d9e6ee] mt-4">
-            Built for firms where confidentiality isn&rsquo;t optional. Your decks stay private, encrypted, and never used to train shared models.
+            How Dexter handled confidential PowerPoint files.
           </p>
         </div>
       </section>
 
       <section id="security" className="py-20 bg-[#f7f9fb]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-[family-name:var(--font-lora)] text-4xl font-normal text-gray-900">
-              Enterprise-grade security, baked in
-            </h2>
-          </div>
-
           <div className="grid md:grid-cols-2 gap-6">
-            {pillars.map((pillar, index) => (
+            {pillars.map((pillar) => (
               <div
                 key={pillar.title}
                 className="bg-white rounded-xl shadow-md p-6 border border-gray-100"
@@ -75,22 +62,8 @@ export default function SecurityPageContent() {
               </div>
             ))}
           </div>
-
-          <div className="mt-10 text-center text-sm text-gray-700 max-w-3xl mx-auto">
-            We back this with contractual commitments: our agreements include confidentiality, data-processing safeguards, and limits on use so your content isn&rsquo;t repurposed or shared.
-          </div>
         </div>
       </section>
-
-      <section className="py-12 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="font-[family-name:var(--font-source-serif-pro)] text-gray-700 text-lg">
-            Need a deeper dive or a security questionnaire? Reach out and we&rsquo;ll share the detailed controls and architecture.
-          </p>
-        </div>
-      </section>
-
-      <DemoRequestModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-    </div>
+    </main>
   );
 }

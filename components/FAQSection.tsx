@@ -9,20 +9,16 @@ export default function FAQSection() {
 
   const faqs = [
     {
-      question: 'What does it redact?',
-      answer: 'Client-specific content across text, tables, images, and think-cell charts—names, logos, financials, and proprietary details—while keeping the layout intact.'
+      question: 'What could Dexter redact?',
+      answer: 'Dexter identified client names, logos and financial figures in text, tables, images and think-cell charts.'
     },
     {
-      question: 'How do you make sure nothing is missed?',
-      answer: 'We run an automated first-pass redaction, then a second review pass to catch anything missed—an agentic workflow with QA baked in.'
+      question: 'How did Dexter check its work?',
+      answer: 'After the first redaction pass, a second AI pass checked for sensitive details the first one missed.'
     },
     {
-      question: 'How long does it take?',
-      answer: 'A few minutes. Upload a PowerPoint and we return a redacted version shortly after.'
-    },
-    {
-      question: 'What happens to our uploaded files?',
-      answer: 'Files are encrypted in transit and at rest. We keep your deck only while redaction runs; after you download the redacted version, the source deck is deleted. We do not use your content to train models.'
+      question: 'Why is the pie chart hidden in the demo?',
+      answer: 'The sample deck shows an early version of Dexter. Later versions could hide the numbers and keep the relative sizes of the slices.'
     }
   ];
 
@@ -37,7 +33,7 @@ export default function FAQSection() {
           transition={{ duration: 0.4, ease: "easeOut" }}
         >
           <h2 className="font-[family-name:var(--font-lora)] text-4xl font-normal text-gray-900 mb-4">
-            Common Questions
+            Common questions
           </h2>
         </motion.div>
 
@@ -52,6 +48,7 @@ export default function FAQSection() {
               transition={{ duration: 0.4, ease: "easeOut", delay: index * 0.06 }}
             >
               <button
+                id={`faq-question-${index}`}
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
                 className="w-full flex items-center justify-between p-6 text-left"
                 aria-expanded={openIndex === index}
@@ -72,6 +69,7 @@ export default function FAQSection() {
                 className={`overflow-hidden transition-all duration-300 ${
                   openIndex === index ? 'max-h-96' : 'max-h-0'
                 }`}
+                aria-hidden={openIndex !== index}
                 role="region"
                 aria-labelledby={`faq-question-${index}`}
               >

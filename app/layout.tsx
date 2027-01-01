@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Lora, Source_Serif_4 } from "next/font/google";
+import Header from "@/components/Header";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,9 +21,8 @@ const sourceSerif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "Dexter | Home",
-  description: "Dexter automatically redacts confidential information from PowerPoint slides so consulting teams can safely share case experience. Turn past work into searchable institutional knowledge.",
-  keywords: ["PowerPoint redaction", "consulting knowledge management", "case experience sharing", "confidential information protection", "consulting tools"],
+  title: "Dexter | PowerPoint redaction",
+  description: "Compare original and redacted PowerPoint slides from Dexter, a tool built for consultants.",
   authors: [{ name: "Dexter" }],
   icons: {
     icon: "/favicon.ico",
@@ -31,11 +31,6 @@ export const metadata: Metadata = {
       url: "/favicon.svg",
       type: "image/svg+xml",
     },
-  },
-  openGraph: {
-    title: "Dexter - Share Case Experience Without Sharing Client Secrets",
-    description: "Automatically redact confidential information from PowerPoint slides. Turn past work into searchable institutional knowledge.",
-    type: "website",
   },
 };
 
@@ -49,7 +44,12 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${lora.variable} ${sourceSerif.variable} font-sans antialiased`}
       >
+        <Header />
         {children}
+        <footer className="bg-gray-900 py-8 px-4 text-center text-sm leading-6 text-gray-300">
+          <p>Dexter was discontinued in 2026. This site preserves the original demo.</p>
+          <p>BD Labs, Inc., a Delaware C corporation</p>
+        </footer>
       </body>
     </html>
   );
